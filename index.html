@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stone Advisory — Financement immobilier</title>
+<meta name="description" content="Stone Advisory trouve la solution de financement à chaque étage de vos opérations immobilières : fonds propres, dette bancaire, mezzanine. Hugo et Maxime Le Claire, Paris.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Crect x='12' y='6' width='34' height='9' rx='2' fill='%238FB0FF'/%3E%3Crect x='4' y='18' width='44' height='18' rx='2' fill='%233A6BFF'/%3E%3Crect x='6' y='39' width='40' height='8' rx='2' fill='%231E3FBF'/%3E%3C/svg%3E">
+<meta property="og:title" content="Stone Advisory — Financement immobilier">
+<meta property="og:description" content="Fonds propres, dette bancaire, mezzanine : le bon financement à chaque étage de votre opération.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<style>
+  :root{
+    --papier:#F7F6F2;
+    --blanc:#FFFFFF;
+    --encre:#161616;
+    --encre-60:rgba(22,22,22,.6);
+    --encre-30:rgba(22,22,22,.3);
+    --ligne:rgba(22,22,22,.12);
+    --c1:#1E3FBF; --t1:#E4E9FA;   /* fonds propres : bleu profond */
+    --c2:#3A6BFF; --t2:#E9EFFF;   /* dette bancaire : bleu vif */
+    --c3:#8FB0FF; --t3:#EEF3FF;   /* mezzanine : bleu clair */
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --body:"Inter",system-ui,sans-serif;
+    --max:1080px;
+    --gutter:clamp(22px,5vw,64px);
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  body{background:var(--papier);color:var(--encre);font-family:var(--body);font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--c2);outline-offset:3px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+  h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.05;letter-spacing:-.02em}
+  h2{font-size:clamp(28px,3.6vw,42px);margin:10px 0 32px}
+  h3{font-size:21px}
+  .tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--encre-60)}
+  .tag::before{content:"";width:18px;height:2px;background:var(--c2)}
+  .tag{color:var(--c1)}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:10;background:rgba(238,243,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ligne)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+  .brand{display:inline-flex;flex-direction:column;line-height:1;color:#fff;width:150px}
+  .brand .course{display:block;border-radius:3px}
+  .brand .c-top{height:7px;background:var(--c3);width:78%;align-self:flex-end;margin-bottom:2px}
+  .brand .c-mid{background:var(--c2);padding:8px 12px;display:flex;flex-direction:column;border-radius:4px}
+  .brand .c-bot{height:6px;background:var(--c1);width:88%;margin-top:2px}
+  .brand .l1{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.01em}
+  .brand .l2{font-family:var(--body);font-weight:500;font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;opacity:.85;margin-top:3px}
+  nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--encre-60)}
+  nav ul a:hover{color:var(--encre)}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:500;font-size:14px;padding:12px 20px;border-radius:999px;background:var(--c2);color:var(--blanc);border:1px solid var(--c2);transition:transform .15s,background .2s;white-space:nowrap}
+  .btn:hover{background:var(--c1);border-color:var(--c1);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--c1);border-color:var(--c2)}
+  .btn.ghost:hover{background:var(--t2);border-color:var(--c2);color:var(--c1)}
+  .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:var(--encre)}
+  .burger span{display:block;width:22px;height:2px;background:currentColor;margin:5px auto;transition:transform .2s,opacity .2s}
+  nav.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  nav.open .burger span:nth-child(2){opacity:0}
+  nav.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* hero : la coupe de financement */
+  .hero{padding:clamp(56px,9vw,120px) 0 clamp(56px,8vw,100px);background:linear-gradient(180deg,var(--t3) 0%,var(--papier) 100%)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(36px,7vw,100px);align-items:center}
+  .hero h1{font-size:clamp(40px,5.8vw,74px);max-width:12ch}
+  .hero h1 u{text-decoration:none;color:var(--c2)}
+  .hero p{max-width:44ch;margin:22px 0 30px;color:var(--encre-60);font-size:17px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .proof{margin-top:28px;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--encre-60)}
+  .proof b{font-family:var(--display);font-weight:600;font-size:15px;color:#fff;padding:6px 12px;border-radius:999px;background:var(--c1)}
+
+  .coupe{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:stretch;height:clamp(360px,44vw,480px)}
+  .tour{width:clamp(92px,11vw,132px);display:flex;flex-direction:column;gap:6px}
+  .tour i{display:block;border-radius:10px;position:relative;overflow:hidden;animation:grow .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom}
+  .tour i:nth-child(1){flex:20;background:var(--c3);animation-delay:.45s}
+  .tour i:nth-child(2){flex:60;background:var(--c2);animation-delay:.25s}
+  .tour i:nth-child(3){flex:20;background:var(--c1);animation-delay:.05s}
+  @keyframes grow{from{transform:scaleY(0);opacity:0}to{transform:none;opacity:1}}
+  .etages{display:flex;flex-direction:column;justify-content:space-between;padding:6px 0}
+  .etage{display:flex;flex-direction:column;gap:4px;animation:fade 1s ease both}
+  .etage:nth-child(1){animation-delay:.6s}.etage:nth-child(2){animation-delay:.4s}.etage:nth-child(3){animation-delay:.2s}
+  .etage .k{font-family:var(--display);font-weight:600;font-size:17px;display:flex;align-items:baseline;gap:10px}
+  .etage .k small{font-size:12px;color:var(--c2);font-weight:500;letter-spacing:.04em}
+  .etage .d{font-size:14px;color:var(--encre-60)}
+  .etage.e1 .k::before,.etage.e2 .k::before,.etage.e3 .k::before{content:"";width:8px;height:8px;border-radius:2px;transform:translateY(-1px)}
+  .etage.e1 .k::before{background:var(--c3)}.etage.e2 .k::before{background:var(--c2)}.etage.e3 .k::before{background:var(--c1)}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* sections */
+  section{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--ligne)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  #missions{background:var(--t3)}
+  .cardm{background:var(--blanc);border:1px solid var(--ligne);border-radius:var(--r);padding:26px 24px 28px;display:flex;flex-direction:column;gap:14px;transition:transform .15s,box-shadow .2s}
+  .cardm:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(30,63,191,.12);border-color:var(--c3)}
+  .cardm p{color:var(--encre-60);font-size:14.5px}
+  .mini{display:flex;gap:3px;height:8px;border-radius:4px;overflow:hidden;margin-top:auto}
+  .mini i{display:block;height:100%}
+  .mini .a{background:var(--c1)}.mini .b{background:var(--c2)}.mini .c{background:var(--c3)}
+  .mini + small{font-size:11px;letter-spacing:.04em;color:var(--encre-60)}
+
+  .founders{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .founder{background:var(--blanc);border:1px solid var(--t3);border-top:3px solid var(--c2);border-radius:var(--r);padding:28px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+  .founder .mono{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:16px;color:#fff;background:var(--c2)}
+  .founder:nth-child(2) .mono{background:var(--c1)}
+  .founder h3{margin-bottom:2px}
+  .founder .role{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c2);margin-bottom:10px}
+  .founder p{color:var(--encre-60);font-size:14.5px}
+  .founder a{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:500;border-bottom:2px solid var(--c2);padding-bottom:1px}
+
+  .contact{background:var(--c1);color:#fff;border-top:0}
+  .contact .tag{color:var(--c3)}
+  .contact .tag::before{background:var(--c3)}
+  .contact .inner{background:transparent;border:0;padding-left:0;padding-right:0;border-radius:var(--r);padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+  .contact p{color:rgba(255,255,255,.75);margin-bottom:22px}
+  .contact .alt{font-size:14px;line-height:2}
+  .contact .alt a{border-bottom:1px solid var(--c3)}
+  .calendly-inline-widget{border:0;border-radius:12px;overflow:hidden;background:#fff}
+
+  footer{padding:28px 0 40px;font-size:12px;color:var(--encre-60);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{border-bottom:1px solid var(--encre-30)}
+
+  /* responsive */
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero h1{max-width:none}.coupe{height:320px}.grid3{grid-template-columns:1fr 1fr}.grid3 .cardm:nth-child(3){grid-column:1/-1}.contact .inner{grid-template-columns:1fr}}
+  @media(max-width:760px){
+    nav{height:60px;flex-wrap:wrap}
+    nav ul{display:none;flex-direction:column;gap:0;width:100%;order:3;border-top:1px solid var(--ligne);padding:8px 0 12px}
+    nav ul li a{display:block;padding:13px 0;font-size:15px}
+    nav.open ul{display:flex}
+    nav .btn{display:none}
+    nav.open .btn{display:flex;order:4;width:100%;justify-content:center;margin-bottom:16px}
+    .burger{display:block;order:2}
+    .hero{padding:48px 0 56px}
+    .hero-actions .btn{width:100%;justify-content:center}
+    .grid3{grid-template-columns:1fr}
+    .founders{grid-template-columns:1fr}
+    .founder{padding:22px}
+    .calendly-inline-widget{height:720px!important}
+    footer{flex-direction:column;gap:6px}
+  }
+  @media(max-width:480px){.coupe{height:280px;gap:16px}.etage .d{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Navigation principale">
+    <a class="brand" href="#top" aria-label="Stone Advisory"><span class="course c-top"></span><span class="course c-mid"><span class="l1">Stone</span><span class="l2">Advisory</span></span><span class="course c-bot"></span></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" onclick="var n=this.parentNode;n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><span></span><span></span><span></span></button>
+    <ul onclick="this.parentNode.classList.remove('open')">
+      <li><a href="#missions">Missions</a></li>
+      <li><a href="#fondateurs">Fondateurs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn" href="https://calendly.com/stoneadvisory/30min" onclick="Calendly.initPopupWidget({url:'https://calendly.com/stoneadvisory/30min'});return false;">Prendre rendez-vous →</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">Financement immobilier · Paris</span>
+        <h1 style="margin-top:18px">Le bon financement, <u>à chaque étage.</u></h1>
+        <p>Fonds propres, dette bancaire, mezzanine : nous trouvons la solution à chacun d'eux et nous les assemblons.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://calendly.com/stoneadvisory/30min" onclick="Calendly.initPopupWidget({url:'https://calendly.com/stoneadvisory/30min'});return false;">Prendre rendez-vous →</a>
+          <a class="btn ghost" href="mailto:contact@stoneadvisory.fr?subject=Projet%20%C3%A0%20%C3%A9tudier">Soumettre un projet</a>
+        </div>
+        <div class="proof"><b>48 h</b> pour une première lecture de votre dossier.</div>
+      </div>
+
+      <div class="coupe" aria-label="Coupe d'un financement : fonds propres, dette bancaire, mezzanine">
+        <div class="tour" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="etages">
+          <div class="etage e1"><span class="k">Mezzanine <small>0 – 25 %</small></span><span class="d">Fonds de dette, obligations, crowdfunding.</span></div>
+          <div class="etage e2"><span class="k">Dette bancaire <small>60 – 75 %</small></span><span class="d">La bonne banque, les bonnes conditions.</span></div>
+          <div class="etage e3"><span class="k">Fonds propres <small>15 – 30 %</small></span><span class="d">Tour de table, co-investisseurs, club deals.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="missions">
+    <div class="wrap">
+      <span class="tag">Missions</span>
+      <h2>Trois situations, une même méthode</h2>
+      <div class="grid3">
+        <article class="cardm">
+          <h3>Acquisition</h3>
+          <p>Bureaux, commerces, entrepôts, immeubles de rendement.</p>
+          <div class="mini" aria-hidden="true"><i class="a" style="flex:30"></i><i class="b" style="flex:70"></i></div>
+          <small>Fonds propres + dette bancaire</small>
+        </article>
+        <article class="cardm">
+          <h3>Projet value add</h3>
+          <p>Financer un actif sur ce qu'il vaudra, pas sur ce qu'il vaut.</p>
+          <div class="mini" aria-hidden="true"><i class="a" style="flex:20"></i><i class="b" style="flex:55"></i><i class="c" style="flex:25"></i></div>
+          <small>Les trois étages assemblés</small>
+        </article>
+        <article class="cardm">
+          <h3>Refinancement</h3>
+          <p>Remettre à plat une dette existante, libérer de la trésorerie.</p>
+          <div class="mini" aria-hidden="true"><i class="b" style="flex:85"></i><i class="c" style="flex:15"></i></div>
+          <small>Dette bancaire, mezzanine si besoin</small>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="fondateurs">
+    <div class="wrap">
+      <span class="tag">Fondateurs</span>
+      <h2>Joignables en direct</h2>
+      <div class="founders">
+        <div class="founder">
+          <div class="mono">HLC</div>
+          <div>
+            <h3>Hugo Le Claire</h3>
+            <p class="role">Associé fondateur</p>
+            <p>[Une phrase de parcours.]</p>
+            <a href="mailto:hlc@stoneadvisory.fr">hlc@stoneadvisory.fr</a>
+          </div>
+        </div>
+        <div class="founder">
+          <div class="mono">MLC</div>
+          <div>
+            <h3>Maxime Le Claire</h3>
+            <p class="role">Associé fondateur</p>
+            <p>[Une phrase de parcours.]</p>
+            <a href="mailto:mlc@stoneadvisory.fr">mlc@stoneadvisory.fr</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="inner">
+        <div>
+          <span class="tag">Contact</span>
+          <h2>Un premier échange</h2>
+          <p>30 minutes, sans engagement, pour vous dire si et comment nous pouvons aider.</p>
+          <div class="alt">
+            <a href="mailto:contact@stoneadvisory.fr">contact@stoneadvisory.fr</a><br>
+            [+33 X XX XX XX XX]
+          </div>
+        </div>
+        <div>
+          <div class="calendly-inline-widget" data-url="https://calendly.com/stoneadvisory/30min?hide_gdpr_banner=1&background_color=ffffff&text_color=161616&primary_color=3a6bff" style="min-width:300px;height:640px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Stone Advisory — Hugo &amp; Maxime Le Claire · [Forme juridique] · RCS Paris [n°]</span>
+  <span>Conseil indépendant, rémunéré uniquement par ses clients. · <a href="#">Mentions légales</a></span>
+</footer>
+
+</body>
+</html>
